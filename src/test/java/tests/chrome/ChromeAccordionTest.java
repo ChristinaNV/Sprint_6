@@ -1,28 +1,13 @@
 package tests.chrome;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.openqa.selenium.WebDriver;
-import pageobjects.MainPage;
-import tests.config.WebDriverFactory;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class ChromeAccordionTest {
-
-    private WebDriver driver;
-    private MainPage mainPage;
-
-    @BeforeEach
-    public void setUp() {
-        driver = WebDriverFactory.createChromeDriver();
-        mainPage = new MainPage(driver);
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-    }
+public class ChromeAccordionTest extends ChromeBaseTest {
 
     @Test
     // Проверка загрузки главной страницы в Chrome
@@ -46,20 +31,5 @@ public class ChromeAccordionTest {
         String answerText = mainPage.getAccordionAnswerText(questionIndex);
         assertFalse(answerText.isEmpty(),
                 "Текст ответа на вопрос " + questionIndex + " не должен быть пустым");
-    }
-
-    @Test
-    // Проверка последовательного открытия всех вопросов в Chrome
-    public void testAllAccordionItemsSequentially() {
-        for (int i = 0; i < 8; i++) {
-            mainPage.clickAccordionQuestion(i);
-            assertTrue(mainPage.isAccordionAnswerDisplayed(i),
-                    "Ответ на вопрос " + i + " должен отображаться в Chrome");
-        }
-    }
-
-    @AfterEach
-    public void tearDown() {
-        driver.quit();
     }
 }

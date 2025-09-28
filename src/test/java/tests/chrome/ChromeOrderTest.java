@@ -1,42 +1,13 @@
 package tests.chrome;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.openqa.selenium.WebDriver;
-import pageobjects.MainPage;
-import pageobjects.OrderPage;
-import tests.config.WebDriverFactory;
 import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import data.TestData;
 
-public class ChromeOrderTest {
-
-
-    private WebDriver driver;
-    private MainPage mainPage;
-    private OrderPage orderPage;
-
-    @BeforeEach
-    public void setUp() {
-        driver = WebDriverFactory.createChromeDriver();
-        mainPage = new MainPage(driver);
-        orderPage = new OrderPage(driver);
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-
-        // Даем странице время загрузиться
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-        // Принимаем cookie при загрузке страницы
-        orderPage.acceptCookies();
-    }
+public class ChromeOrderTest extends ChromeBaseTest {
 
     private static Stream<Object[]> provideOrderData() {
         return Stream.of(
@@ -88,6 +59,10 @@ public class ChromeOrderTest {
 
             // Проверка успешного оформления
             assertTrue(orderPage.isOrderSuccess(), "Заказ должен быть успешно оформлен в Chrome");
+
+        String successMessage = orderPage.getSuccessMessageText();
+        assertTrue(successMessage.toLowerCase().contains("заказ"),
+                "Сообщение должно содержать слово 'заказ'. Фактический текст: " + successMessage);
         }
 
     //Заказ через верхнюю кнопку в Chrome
@@ -112,6 +87,15 @@ public class ChromeOrderTest {
 
         assertTrue(orderPage.isOrderSuccess(),
                 "Заказ через верхнюю кнопку должен быть успешным в Chrome");
+
+        // Проверка текста сообщения
+        String successMessage = orderPage.getSuccessMessageText();
+        assertTrue(successMessage.toLowerCase().contains("заказ") ||
+                        successMessage.toLowerCase().contains("оформлен"),
+                "Сообщение должно содержать ключевые слова о заказе. Текст: " + successMessage);
+
+        System.out.println("Текст сообщения об успешном заказе: " + successMessage);
+
     }
 
     //Заказ через нижнюю кнопку в Chrome
@@ -136,10 +120,11 @@ public class ChromeOrderTest {
 
         assertTrue(orderPage.isOrderSuccess(),
                 "Заказ через нижнюю кнопку должен быть успешным в Chrome");
-    }
 
-    @AfterEach
-    public void tearDown() {
-        driver.quit();
+        // Проверка текста сообщения
+        String successMessage = orderPage.getSuccessMessageText();
+        assertTrue(successMessage.toLowerCase().contains("заказ"),
+                "Сообщение должно содержать слово 'заказ'. Текст: " + successMessage);
+
     }
 }

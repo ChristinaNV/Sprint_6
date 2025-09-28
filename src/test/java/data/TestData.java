@@ -4,30 +4,30 @@ public class TestData {
 
     // Данные для первого заказа
     public static class FirstOrder {
-        public static String NAME = "Иван";
-        public static String SURNAME = "Петров";
-        public static String ADDRESS = "ул. Ленина, д.1";
-        public static String METRO_STATION = "Сокольники";
-        public static String PHONE = "+79123456789";
-        public static String DELIVERY_DATE = "25.07.2025";
-        public static String RENTAL_PERIOD = "сутки";
-        public static String COLOR = "black";
-        public static String COMMENT = "Позвонить за час";
-        public static boolean USE_TOP_BUTTON = true;
+        public static final String NAME = "Иван";
+        public static final String SURNAME = "Петров";
+        public static final String ADDRESS = "ул. Ленина, д.1";
+        public static final String METRO_STATION = "Сокольники";
+        public static final String PHONE = "+79123456789";
+        public static final String DELIVERY_DATE = "25.07.2025";
+        public static final String RENTAL_PERIOD = "сутки";
+        public static final String COLOR = "black";
+        public static final String COMMENT = "Позвонить за час";
+        public static final boolean USE_TOP_BUTTON = true;
     }
 
     // Данные для второго заказа
     public static class SecondOrder {
-        public static String NAME = "Мария";
-        public static String SURNAME = "Сидорова";
-        public static String ADDRESS = "ул. Бутырская, д.15";
-        public static String METRO_STATION = "Савёловская";
-        public static String PHONE = "+79098765432";
-        public static String DELIVERY_DATE = "26.06.2025";
-        public static String RENTAL_PERIOD = "двое суток";
-        public static String COLOR = "grey";
-        public static String COMMENT = "Не звонить";
-        public static boolean USE_TOP_BUTTON = false;
+        public static final String NAME = "Мария";
+        public static final String SURNAME = "Сидорова";
+        public static final String ADDRESS = "ул. Бутырская, д.15";
+        public static final String METRO_STATION = "Савёловская";
+        public static final String PHONE = "+79098765432";
+        public static final String DELIVERY_DATE = "26.06.2025";
+        public static final String RENTAL_PERIOD = "двое суток";
+        public static final String COLOR = "grey";
+        public static final String COMMENT = "Не звонить";
+        public static final boolean USE_TOP_BUTTON = false;
     }
 
     // Тексты вопросов

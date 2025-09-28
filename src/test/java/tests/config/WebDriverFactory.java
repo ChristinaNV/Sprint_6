@@ -18,7 +18,7 @@ public class WebDriverFactory {
         options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
 
         WebDriver driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(TestConfig.IMPLICIT_WAIT));
         driver.manage().window().maximize();
         return driver;
     }
@@ -30,7 +30,7 @@ public class WebDriverFactory {
         options.addArguments("--height=1080");
 
         WebDriver driver = new FirefoxDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(TestConfig.IMPLICIT_WAIT));
         driver.manage().window().maximize();
         return driver;
     }

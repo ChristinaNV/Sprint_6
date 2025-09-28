@@ -212,13 +212,42 @@ public class OrderPage {
                 }
             }
 
-            // Прокрутка к элементу
-            private void scrollToElement (WebElement element){
-                ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+            //Получение текста сообщения об успехе
+            public String getSuccessMessageText() {
                 try {
-                    Thread.sleep(300);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+                    WebElement successElement = wait.until(ExpectedConditions.visibilityOfElementLocated(successMessage));
+                    return successElement.getText().trim();
+                } catch (Exception e) {
+                    System.out.println("Не удалось получить текст сообщения: " + e.getMessage());
+                    return "";
                 }
             }
+
+            // Дополнительный метод для проверки конкретного текста
+            public boolean isSuccessMessageContains(String expectedText) {
+                  try {
+                     String actualText = getSuccessMessageText();
+                     return actualText.contains(expectedText);
+                  } catch (Exception e) {
+                      return false;
+                  }
+            }
+
+    // Прокрутка к элементу с явными ожиданиями
+    private void scrollToElement(WebElement element) {
+        // Прокручиваем к элементу
+        ((org.openqa.selenium.JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView({block: 'center', behavior: 'smooth'});", element);
+
+        // Ждем, пока элемент станет кликабельным или видимым
+        try {
+            wait.until(ExpectedConditions.and(
+                    ExpectedConditions.visibilityOf(element),
+                    ExpectedConditions.elementToBeClickable(element)
+            ));
+        } catch (Exception e) {
+            // Если не удалось дождаться, просто продолжаем
+            System.out.println("Элемент не стал кликабельным после прокрутки: " + e.getMessage());
+        }
+    }
         }
